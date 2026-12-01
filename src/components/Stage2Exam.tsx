@@ -890,11 +890,12 @@ export const Stage2Exam: React.FC<Stage2ExamProps> = ({
                 {currentQ.type === 'pgk_kategori' && 'Tentukan pilihan Benar atau Salah untuk setiap pernyataan di bawah ini.'}
               </div>
 
-              {/* Visual Pendukung Soal (Ilustrasi / Diagram Matematika Akurat) */}
+              {/* Visual Pendukung Soal (Aksara Bali / Ilustrasi) */}
               <QuestionVisual
                 imageUrl={currentQ.imageUrl}
                 imageAlt={currentQ.imageAlt}
                 imageCaption={currentQ.imageCaption}
+                imageStyle={currentQ.imageStyle}
                 diagramId={currentQ.diagramId}
               />
 
@@ -913,7 +914,9 @@ export const Stage2Exam: React.FC<Stage2ExamProps> = ({
                         key={opt.id}
                         type="button"
                         onClick={() => handleSelectPG(opt.text)}
-                        className={`w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3.5 cursor-pointer ${
+                        className={`w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex ${
+                          opt.imageUrl ? 'items-center' : 'items-start'
+                        } gap-3.5 cursor-pointer ${
                           isSelected
                             ? 'border-blue-600 bg-blue-50/70 text-blue-950 font-semibold ring-1 ring-blue-500'
                             : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800'
@@ -928,9 +931,20 @@ export const Stage2Exam: React.FC<Stage2ExamProps> = ({
                         >
                           {opt.id}
                         </div>
-                        <span className="text-xs sm:text-sm mt-0.5 leading-normal flex-1">
-                          {opt.text}
-                        </span>
+                        {opt.imageUrl ? (
+                          <div className="flex-1 flex items-center">
+                            <img
+                              src={opt.imageUrl}
+                              alt={opt.text}
+                              referrerPolicy="no-referrer"
+                              className="h-12 sm:h-14 w-auto object-contain bg-white rounded-lg px-2.5 py-1 border border-slate-200"
+                            />
+                          </div>
+                        ) : (
+                          <span className="text-xs sm:text-sm mt-0.5 leading-normal flex-1">
+                            {opt.text}
+                          </span>
+                        )}
                       </button>
                     );
                   })}

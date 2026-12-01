@@ -1185,12 +1185,12 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
             <div>
               <h3 className="text-base font-bold text-slate-900">
-                Struktur &amp; Bank Soal Matematika — {CONFIG.MATERI} ({questions.length} Butir)
+                Struktur &amp; Bank Soal Bahasa Bali — {CONFIG.MATERI} ({questions.length} Butir)
               </h3>
               <p className="text-xs text-slate-500">
-                30 Soal Pilihan Ganda (Bobot 1 poin per soal • Skor Maksimal: 30) •{' '}
+                {questions.length} Soal Pilihan Ganda (Bobot 1 poin per soal • Skor Maksimal: {questions.length}) •{' '}
                 <span className="font-semibold text-blue-700">
-                  {questions.filter((q) => Boolean(q.imageUrl || q.diagramId)).length} soal bergambar/diagram
+                  {questions.filter((q) => Boolean(q.imageUrl || q.diagramId || q.options?.some((o) => o.imageUrl))).length} soal beraksara Bali / bergambar
                 </span>
               </p>
             </div>
@@ -1200,15 +1200,15 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
                   type="button"
                   onClick={() => setConfirmResetBank(true)}
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors border border-slate-300 cursor-pointer"
-                  title="Reset seluruh soal ke 30 butir standar Matematika (Rasio)"
+                  title="Reset seluruh soal ke 10 butir standar Bahasa Bali"
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
-                  <span>Reset ke 30 Soal Standar</span>
+                  <span>Reset ke 10 Soal Standar</span>
                 </button>
               )}
               {onResetDefaultQuestions && confirmResetBank && (
                 <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 px-2.5 py-1.5 rounded-xl text-xs">
-                  <span className="font-bold text-amber-900">Reset 30 soal?</span>
+                  <span className="font-bold text-amber-900">Reset 10 soal?</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1261,10 +1261,16 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
                       {q.type === 'pgk_kategori' && 'PGK Kategori'}
                     </span>
                     <span className="text-xs font-medium text-slate-600">{q.topic}</span>
-                    {(q.imageUrl || q.diagramId) && (
+                    {(q.imageUrl || q.diagramId || q.options?.some((o) => o.imageUrl)) && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
                         <ImageIcon className="w-3 h-3 text-sky-600" />
-                        <span>{q.diagramId ? 'Diagram Akurat' : 'Ilustrasi'}</span>
+                        <span>
+                          {q.diagramId
+                            ? 'Diagram Akurat'
+                            : q.imageStyle === 'script' || q.options?.some((o) => o.imageUrl)
+                            ? 'Aksara Bali'
+                            : 'Ilustrasi'}
+                        </span>
                       </span>
                     )}
                   </div>
@@ -1295,6 +1301,7 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
                   imageUrl={q.imageUrl}
                   imageAlt={q.imageAlt}
                   imageCaption={q.imageCaption}
+                  imageStyle={q.imageStyle}
                   diagramId={q.diagramId}
                   compact
                 />
@@ -1313,14 +1320,25 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
                       return (
                         <div
                           key={opt.id}
-                          className={`p-2 rounded-lg border flex items-start gap-2 ${
+                          className={`p-2 rounded-lg border flex items-center gap-2 ${
                             isCorrect
                               ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
                               : 'bg-white border-slate-200 text-slate-700'
                           }`}
                         >
-                          <span className="w-5 font-bold">{opt.id}.</span>
-                          <span className="flex-1">{opt.text}</span>
+                          <span className="w-5 font-bold shrink-0">{opt.id}.</span>
+                          {opt.imageUrl ? (
+                            <div className="flex-1 flex items-center">
+                              <img
+                                src={opt.imageUrl}
+                                alt={opt.text}
+                                referrerPolicy="no-referrer"
+                                className="h-11 w-auto object-contain bg-white rounded px-2 py-0.5 border border-slate-200"
+                              />
+                            </div>
+                          ) : (
+                            <span className="flex-1">{opt.text}</span>
+                          )}
                           {isCorrect && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
                         </div>
                       );

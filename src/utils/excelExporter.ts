@@ -529,7 +529,7 @@ export function exportResultsToXLSX(
 
   const today = new Date().toISOString().slice(0, 10);
   const safeKelas = CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_');
-  XLSX.writeFile(wb, `Rekap_Nilai_Matematika_Rasio_Kelas_${safeKelas}_${today}.xlsx`);
+  XLSX.writeFile(wb, `Rekap_Nilai_Bahasa_Bali_Kelas_${safeKelas}_${today}.xlsx`);
 }
 
 /**
@@ -563,5 +563,5 @@ export function exportItemAnalysisMatrixToXLSX(
 
   const today = new Date().toISOString().slice(0, 10);
   const safeKelas = CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_');
-  XLSX.writeFile(wb, `Matriks_Analisis_Butir_Matematika_Rasio_Kelas_${safeKelas}_${today}.xlsx`);
+  XLSX.writeFile(wb, `Matriks_Analisis_Butir_Bahasa_Bali_Kelas_${safeKelas}_${today}.xlsx`);
 }

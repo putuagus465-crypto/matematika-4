@@ -6,6 +6,7 @@ interface QuestionVisualProps {
   imageUrl?: string;
   imageAlt?: string;
   imageCaption?: string;
+  imageStyle?: 'photo' | 'script';
   diagramId?: QuestionDiagramId;
   compact?: boolean;
 }
@@ -446,6 +447,7 @@ export const QuestionVisual: React.FC<QuestionVisualProps> = ({
   imageUrl,
   imageAlt,
   imageCaption,
+  imageStyle = 'photo',
   diagramId,
   compact = false,
 }) => {
@@ -457,8 +459,15 @@ export const QuestionVisual: React.FC<QuestionVisualProps> = ({
   }
 
   const isDiagram = Boolean(diagramId);
+  const isScript = imageStyle === 'script';
   const labelText =
-    imageCaption || imageAlt || (isDiagram ? 'Diagram Matematika Pendukung Soal' : 'Ilustrasi Pendukung Soal');
+    imageCaption ||
+    imageAlt ||
+    (isDiagram
+      ? 'Diagram Pendukung Soal'
+      : isScript
+      ? 'Sesuratan Aksara Bali'
+      : 'Ilustrasi Pendukung Soal');
 
   return (
     <>
@@ -479,24 +488,43 @@ export const QuestionVisual: React.FC<QuestionVisualProps> = ({
               {renderDiagram(diagramId)}
             </div>
           ) : !imgError && imageUrl ? (
-            <div className="relative bg-white overflow-hidden">
-              <img
-                src={imageUrl}
-                alt={imageAlt || labelText}
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                onError={() => setImgError(true)}
-                className={`w-full object-cover transition-transform duration-300 group-hover:scale-[1.015] ${
-                  compact ? 'max-h-52' : 'max-h-72 sm:max-h-80'
+            isScript ? (
+              <div
+                className={`relative bg-white flex items-center justify-center ${
+                  compact ? 'px-4 py-3' : 'px-6 py-5 sm:py-6'
                 }`}
-              />
-            </div>
+              >
+                <img
+                  src={imageUrl}
+                  alt={imageAlt || labelText}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onError={() => setImgError(true)}
+                  className={`w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
+                    compact ? 'h-16 sm:h-20' : 'h-20 sm:h-28'
+                  }`}
+                />
+              </div>
+            ) : (
+              <div className="relative bg-white overflow-hidden">
+                <img
+                  src={imageUrl}
+                  alt={imageAlt || labelText}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onError={() => setImgError(true)}
+                  className={`w-full object-cover transition-transform duration-300 group-hover:scale-[1.015] ${
+                    compact ? 'max-h-52' : 'max-h-72 sm:max-h-80'
+                  }`}
+                />
+              </div>
+            )
           ) : (
             <div className="py-10 px-6 bg-slate-100 flex flex-col items-center justify-center text-slate-500 gap-2 text-center">
               <ImageOff className="w-7 h-7 text-slate-400" />
               <span className="text-xs font-semibold text-slate-600">{labelText}</span>
               <span className="text-[11px] text-slate-400">
-                Visual ilustrasi tidak tersedia, silakan ikuti data angka pada teks soal.
+                Visual gambar tidak tersedia saat ini.
               </span>
             </div>
           )}
@@ -512,7 +540,7 @@ export const QuestionVisual: React.FC<QuestionVisualProps> = ({
         <figcaption className="px-3.5 py-2 border-t border-slate-200/80 bg-slate-50 flex items-center justify-between gap-2 text-[11px] text-slate-600">
           <span className="font-medium leading-snug">{labelText}</span>
           <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
-            {isDiagram ? 'Diagram' : 'Ilustrasi'}
+            {isDiagram ? 'Diagram' : isScript ? 'Aksara Bali' : 'Ilustrasi'}
           </span>
         </figcaption>
       </figure>
@@ -533,7 +561,11 @@ export const QuestionVisual: React.FC<QuestionVisualProps> = ({
             <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
               <div className="min-w-0">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700 block">
-                  {isDiagram ? 'Diagram Matematika Akurat' : 'Ilustrasi Pendukung Soal'}
+                  {isDiagram
+                    ? 'Diagram Pendukung Soal'
+                    : isScript
+                    ? 'Sesuratan Aksara Bali'
+                    : 'Ilustrasi Pendukung Soal'}
                 </span>
                 <p className="text-xs sm:text-sm font-bold text-slate-800 truncate">{labelText}</p>
               </div>
@@ -555,7 +587,11 @@ export const QuestionVisual: React.FC<QuestionVisualProps> = ({
                   src={imageUrl}
                   alt={imageAlt || labelText}
                   referrerPolicy="no-referrer"
-                  className="max-w-full max-h-[68vh] rounded-xl object-contain"
+                  className={
+                    isScript
+                      ? 'h-36 sm:h-48 w-auto max-w-full object-contain'
+                      : 'max-w-full max-h-[68vh] rounded-xl object-contain'
+                  }
                 />
               ) : (
                 <div className="py-12 px-6 text-center text-slate-500">

@@ -92,7 +92,7 @@ export const StudentDetailModal: React.FC<StudentDetailModalProps> = ({
                 <span>Skor Poin</span>
               </div>
               <span className="text-lg font-black text-blue-900">
-                {result.totalSkor ?? result.benar}/{result.skorMaksimal ?? 30}
+                {result.totalSkor ?? result.benar}/{result.skorMaksimal ?? 10}
               </span>
             </div>
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200">

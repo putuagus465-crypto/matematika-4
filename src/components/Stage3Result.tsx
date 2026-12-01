@@ -190,7 +190,7 @@ export const Stage3Result: React.FC<Stage3ResultProps> = ({
           <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
             <span className="text-[11px] text-blue-700 block">Perolehan Poin</span>
             <span className="font-extrabold text-blue-900 text-base sm:text-lg block">
-              {result.totalSkor ?? result.benar} / {result.skorMaksimal ?? (questions.length || 30)}
+              {result.totalSkor ?? result.benar} / {result.skorMaksimal ?? (questions.length || 10)}
             </span>
           </div>
           <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -268,31 +268,50 @@ export const Stage3Result: React.FC<Stage3ResultProps> = ({
             </div>
 
             <div className="space-y-4">
-              {questions.map((q, idx) => (
-                <div
-                  key={q.id}
-                  className="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-2"
-                >
-                  <div className="flex items-center justify-between font-bold text-slate-700">
-                    <span>Soal #{idx + 1} ({q.topic})</span>
-                    <span className="text-blue-700">
-                      Kunci: {Array.isArray(q.correctAnswer) ? q.correctAnswer.join(', ') : q.correctAnswer || 'Sesuai Kategori'}
-                    </span>
+              {questions.map((q, idx) => {
+                const correctOpt =
+                  typeof q.correctAnswer === 'string'
+                    ? q.options?.find((o) => o.id === q.correctAnswer)
+                    : undefined;
+
+                return (
+                  <div
+                    key={q.id}
+                    className="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-2"
+                  >
+                    <div className="flex items-center justify-between font-bold text-slate-700">
+                      <span>Soal #{idx + 1} ({q.topic})</span>
+                      <span className="text-blue-700">
+                        Kunci: {Array.isArray(q.correctAnswer) ? q.correctAnswer.join(', ') : q.correctAnswer || 'Sesuai Kategori'}
+                      </span>
+                    </div>
+                    <QuestionVisual
+                      imageUrl={q.imageUrl}
+                      imageAlt={q.imageAlt}
+                      imageCaption={q.imageCaption}
+                      imageStyle={q.imageStyle}
+                      diagramId={q.diagramId}
+                      compact
+                    />
+                    <p className="text-slate-800 whitespace-pre-line">{q.text}</p>
+                    {correctOpt?.imageUrl && (
+                      <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 inline-flex items-center gap-3">
+                        <span className="font-bold text-emerald-800">Jawaban Benar ({correctOpt.id}):</span>
+                        <img
+                          src={correctOpt.imageUrl}
+                          alt={correctOpt.text}
+                          referrerPolicy="no-referrer"
+                          className="h-12 w-auto object-contain bg-white rounded px-2 py-1 border border-emerald-200"
+                        />
+                      </div>
+                    )}
+                    <div className="p-2.5 rounded bg-blue-50/70 border border-blue-100 text-slate-700">
+                      <span className="font-bold text-blue-900 block mb-0.5">Pembahasan:</span>
+                      <p className="whitespace-pre-line">{q.explanation}</p>
+                    </div>
                   </div>
-                  <QuestionVisual
-                    imageUrl={q.imageUrl}
-                    imageAlt={q.imageAlt}
-                    imageCaption={q.imageCaption}
-                    diagramId={q.diagramId}
-                    compact
-                  />
-                  <p className="text-slate-800">{q.text}</p>
-                  <div className="p-2.5 rounded bg-blue-50/70 border border-blue-100 text-slate-700">
-                    <span className="font-bold text-blue-900 block mb-0.5">Pembahasan:</span>
-                    <p className="whitespace-pre-line">{q.explanation}</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

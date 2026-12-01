@@ -339,7 +339,7 @@ export const MatriksAnalisisButirTab: React.FC<MatriksAnalisisButirTabProps> = (
                         setHoveredQuestion({
                           qNum,
                           topic: q.topic,
-                          elemen: itemStats[idx]?.elemen || 'Bilangan',
+                          elemen: itemStats[idx]?.elemen || 'Membaca dan Memirsa',
                           kunci: itemStats[idx]?.kunciJawaban || '-',
                         })
                       }

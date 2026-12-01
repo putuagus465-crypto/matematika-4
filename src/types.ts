@@ -20,6 +20,7 @@ export interface StudentIdentity {
 export interface OptionItem {
   id: string; // e.g. 'A', 'B', 'C', 'D'
   text: string;
+  imageUrl?: string; // Opsional untuk opsi berupa gambar Aksara Bali
 }
 
 export interface StatementItem {
@@ -30,9 +31,11 @@ export interface StatementItem {
 
 export type CognitiveLevel = 'L1' | 'L2' | 'L3';
 export type KurikulumElemen =
-  | 'Bilangan'
-  | 'Aljabar'
-  | 'Pengukuran';
+  | 'Menyimak'
+  | 'Membaca dan Memirsa'
+  | 'Berbicara dan Mempresentasikan'
+  | 'Menulis'
+  | 'Aksara Bali';
 
 export type QuestionDiagramId = 'q3_fruits' | 'q15_rectangle' | 'q29_paint' | 'q30_books';
 
@@ -53,10 +56,11 @@ export interface Question {
   levelKognitif?: CognitiveLevel;
   bobot?: number;
   romawi?: 'I' | 'II';
-  // Visual pendukung soal (ilustrasi bergambar atau diagram matematika vektor)
+  // Visual pendukung soal (ilustrasi bergambar, aksara Bali, atau diagram vektor)
   imageUrl?: string;
   imageAlt?: string;
   imageCaption?: string;
+  imageStyle?: 'photo' | 'script';
   diagramId?: QuestionDiagramId;
 }
 

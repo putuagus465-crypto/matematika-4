@@ -55,7 +55,7 @@ export const Stage1Identity: React.FC<Stage1IdentityProps> = ({
   const [tahun, setTahun] = useState(initialIdentity?.tglLahir?.tahun || '');
   const [errorMessage, setErrorMessage] = useState('');
 
-  const pgCount = questions.length > 0 ? questions.filter((q) => q.type === 'pg').length : 30;
+  const pgCount = questions.length > 0 ? questions.filter((q) => q.type === 'pg').length : 10;
   const pgkCount = questions.length > 0 ? questions.filter((q) => q.type === 'pgk').length : 0;
   const totalCount = questions.length || pgCount + pgkCount;
   const maxScore =
@@ -109,7 +109,7 @@ export const Stage1Identity: React.FC<Stage1IdentityProps> = ({
       {/* Header Pengumuman Tes */}
       <div className="text-center mb-8">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Tes Sumatif Matematika Kelas {CONFIG.KELAS}
+          Tes Sumatif Bahasa Bali Kelas {CONFIG.KELAS}
         </h2>
         <p className="mt-2 text-sm text-slate-600 max-w-xl mx-auto">
           Materi Pokok: <span className="font-semibold text-slate-800">{CONFIG.MATERI}</span>.
@@ -324,11 +324,11 @@ export const Stage1Identity: React.FC<Stage1IdentityProps> = ({
               </p>
               <p className="flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                <span>Beberapa soal dilengkapi ilustrasi &amp; diagram matematika yang dapat diklik untuk diperbesar.</span>
+                <span>Soal aksara Bali dapat diklik untuk diperbesar agar lebih jelas dibaca.</span>
               </p>
               <p className="flex items-start gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                <span>Gunakan kertas buram untuk menghitung. Seluruh {totalCount} soal wajib dijawab sebelum dikirim.</span>
+                <span>Bacalah setiap soal dengan teliti. Seluruh {totalCount} soal wajib dijawab sebelum dikirim.</span>
               </p>
             </div>
           </div>

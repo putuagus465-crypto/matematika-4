@@ -2,12 +2,12 @@ import { Question, QuestionBlueprint, CognitiveLevel, Difficulty } from '../type
 
 /**
  * Data Acuan Matriks Kisi-Kisi Penulisan Soal Tes Sumatif
- * Kurikulum Merdeka - Fase C (Kelas VI) Mata Pelajaran Matematika
- * Materi Pokok: Rasio
+ * Kurikulum Merdeka - Fase C (Kelas VI) Mata Pelajaran Bahasa Bali
+ * Materi Pokok: Pawarta, Pitaken, Pituduh, lan Aksara Bali
  *
  * Distribusi:
- * - 30 Soal Pilihan Ganda (PG), Bobot 1 Poin per Soal
- * Total Skor Maksimal: 30 Poin
+ * - 10 Soal Pilihan Ganda (PG), Bobot 1 Poin per Soal
+ * Total Skor Maksimal: 10 Poin
  */
 
 export interface BlueprintDefinition {
@@ -20,273 +20,93 @@ export interface BlueprintDefinition {
 
 export const DEFAULT_BLUEPRINT_MAP: Record<number, BlueprintDefinition> = {
   1: {
-    elemen: 'Bilangan',
+    elemen: 'Membaca dan Memirsa',
     tujuanPembelajaran:
-      'Peserta didik memahami konsep rasio dan menggunakan bahasa rasio untuk menjelaskan hubungan perbandingan antara dua besaran.',
+      'Peserta didik memahami ciri dan contoh lengkara pamidarta (kalimat berita/pawarta) dalam Bahasa Bali.',
     indikatorSoal:
-      'Disajikan data banyak siswa laki-laki dan perempuan dalam satu kelas, peserta didik dapat menyatakan rasio bagian terhadap bagian dengan benar.',
+      'Disajikan empat pilihan kalimat Bahasa Bali, peserta didik dapat mengidentifikasi contoh lengkara pamidarta yang tepat.',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   2: {
-    elemen: 'Bilangan',
+    elemen: 'Membaca dan Memirsa',
     tujuanPembelajaran:
-      'Peserta didik menentukan kesamaan rasio dan menyederhanakan rasio ke bentuk paling sederhana.',
+      'Peserta didik memahami ciri dan contoh lengkara patuduh (kalimat pituduh/perintah atau nasihat) dalam Bahasa Bali.',
     indikatorSoal:
-      'Peserta didik dapat menyederhanakan rasio dua bilangan (8 : 12) ke bentuk paling sederhana.',
+      'Disajikan empat pilihan kalimat Bahasa Bali, peserta didik dapat mengidentifikasi contoh lengkara patuduh yang tepat.',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   3: {
-    elemen: 'Bilangan',
+    elemen: 'Membaca dan Memirsa',
     tujuanPembelajaran:
-      'Peserta didik membedakan rasio bagian terhadap bagian dan rasio bagian terhadap keseluruhan.',
+      'Peserta didik memahami ciri dan contoh lengkara pitaken (kalimat tanya) dalam Bahasa Bali.',
     indikatorSoal:
-      'Disajikan jumlah dua jenis buah dalam keranjang, peserta didik dapat menentukan rasio satu jenis buah terhadap seluruh buah.',
+      'Disajikan empat pilihan kalimat Bahasa Bali, peserta didik dapat menentukan contoh lengkara pitaken yang tepat.',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   4: {
-    elemen: 'Pengukuran',
+    elemen: 'Menulis',
     tujuanPembelajaran:
-      'Peserta didik menentukan rasio satuan untuk menyelesaikan masalah sehari-hari terkait harga barang.',
+      'Peserta didik mampu menggunakan kruna pitaken (kata tanya Bahasa Bali) sesuai konteks kalimat.',
     indikatorSoal:
-      'Disajikan harga total beberapa buku tulis, peserta didik dapat menghitung harga satuan 1 buku tulis.',
-    levelKognitif: 'L1',
+      'Disajikan kalimat tanya rumpang tentang jumlah siswa di kelas enam, peserta didik dapat melengkapi dengan kruna pitaken yang tepat.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   5: {
-    elemen: 'Pengukuran',
+    elemen: 'Membaca dan Memirsa',
     tujuanPembelajaran:
-      'Peserta didik menentukan rasio satuan yang berkaitan dengan jarak dan waktu tempuh (kecepatan).',
+      'Peserta didik mampu mengklasifikasikan jenis lengkara Bahasa Bali (pamidarta, patuduh, pitaken) berdasarkan isi dan tanda bacanya.',
     indikatorSoal:
-      'Disajikan jarak tempuh mobil dalam waktu tertentu, peserta didik dapat menentukan jarak yang ditempuh setiap 1 jam.',
-    levelKognitif: 'L1',
+      'Disajikan sebuah kalimat larangan berbahasa Bali, peserta didik dapat menentukan jenis lengkara tersebut sebagai lengkara patuduh.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   6: {
-    elemen: 'Bilangan',
+    elemen: 'Membaca dan Memirsa',
     tujuanPembelajaran:
-      'Peserta didik menyatakan dan menyederhanakan rasio dua besaran sesuai urutan yang diminta.',
+      'Peserta didik membedakan lengkara pamidarta dari lengkara pitaken dan lengkara patuduh.',
     indikatorSoal:
-      'Disajikan banyak kelereng merah dan biru, peserta didik dapat menentukan rasio kelereng biru terhadap merah dalam bentuk paling sederhana.',
+      'Disajikan beberapa kalimat Bahasa Bali, peserta didik dapat memilih kalimat yang termasuk lengkara pamidarta dengan benar.',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   7: {
-    elemen: 'Pengukuran',
+    elemen: 'Menulis',
     tujuanPembelajaran:
-      'Peserta didik menentukan rasio satuan terkait upah dan lama waktu kerja.',
+      'Peserta didik menerapkan kruna pitaken yang tepat untuk menanyakan identitas/nama orang dalam Bahasa Bali.',
     indikatorSoal:
-      'Disajikan total upah pekerja selama beberapa jam kerja, peserta didik dapat menghitung upah per jam.',
-    levelKognitif: 'L1',
+      'Disajikan empat kalimat tanya dengan variasi kruna pitaken, peserta didik dapat memilih lengkara pitaken yang tepat untuk menanyakan nama murid baru.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   8: {
-    elemen: 'Bilangan',
+    elemen: 'Aksara Bali',
     tujuanPembelajaran:
-      'Peserta didik mengidentifikasi dan menentukan rasio yang senilai dengan rasio tertentu.',
+      'Peserta didik mampu membaca dan menuliskan wilangan (angka) menggunakan Aksara Bali dengan benar.',
     indikatorSoal:
-      'Peserta didik dapat memilih pasangan rasio yang senilai dengan 3 : 4.',
-    levelKognitif: 'L1',
+      'Disajikan bilangan 2026 dan empat pilihan tulisan angka Bali, peserta didik dapat menentukan sesuratan wilangan 2026 dalam Aksara Bali yang tepat.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   9: {
-    elemen: 'Pengukuran',
+    elemen: 'Aksara Bali',
     tujuanPembelajaran:
-      'Peserta didik menentukan rasio satuan harga per kilogram dalam transaksi sehari-hari.',
+      'Peserta didik mampu membaca dan menyalin kruna (kata/frasa) beraksara Bali yang menggunakan gantungan dan pangangge suara ke huruf Latin.',
     indikatorSoal:
-      'Disajikan harga pembelian 3 kg beras, peserta didik dapat menentukan harga 1 kg beras.',
-    levelKognitif: 'L1',
+      'Disajikan gambar tulisan Aksara Bali, peserta didik dapat menentukan alih aksara Latin yang benar ("Mayah baju").',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   10: {
-    elemen: 'Bilangan',
+    elemen: 'Aksara Bali',
     tujuanPembelajaran:
-      'Peserta didik menyelesaikan soal cerita rasio bagian terhadap bagian dengan menentukan salah satu bagian terlebih dahulu.',
+      'Peserta didik mampu membaca dan menyalin frasa beraksara Bali yang menggunakan pangangge suara (suku, ulu) dan adeg-adeg ke huruf Latin.',
     indikatorSoal:
-      'Disajikan jumlah total anggota tim dan banyak anggota perempuan, peserta didik dapat menentukan rasio sederhana anggota laki-laki terhadap perempuan.',
+      'Disajikan gambar tulisan Aksara Bali, peserta didik dapat menentukan alih aksara Latin yang benar ("Mamula kunyit.").',
     levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  11: {
-    elemen: 'Bilangan',
-    tujuanPembelajaran:
-      'Peserta didik menentukan rasio bagian terhadap keseluruhan dalam bentuk paling sederhana dari data kontekstual.',
-    indikatorSoal:
-      'Disajikan data kegemaran olahraga dari 30 siswa, peserta didik dapat menentukan rasio penyuka bulu tangkis terhadap seluruh siswa.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  12: {
-    elemen: 'Pengukuran',
-    tujuanPembelajaran:
-      'Peserta didik membandingkan dua rasio satuan untuk mengambil keputusan harga yang lebih murah.',
-    indikatorSoal:
-      'Disajikan penawaran harga pensil di dua toko berbeda, peserta didik dapat membandingkan harga satuan dan memilih pernyataan yang benar.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  13: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menentukan nilai suatu besaran menggunakan rasio senilai jika nilai besaran lain diketahui.',
-    indikatorSoal:
-      'Disajikan rasio banyak kambing terhadap sapi dan jumlah sapi, peserta didik dapat menghitung banyak kambing.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  14: {
-    elemen: 'Pengukuran',
-    tujuanPembelajaran:
-      'Peserta didik menentukan rasio satuan volume terhadap waktu (debit aliran air).',
-    indikatorSoal:
-      'Disajikan volume air yang mengalir dari keran selama 8 menit, peserta didik dapat menentukan banyak air yang mengalir setiap menit.',
-    levelKognitif: 'L1',
-    bobotSkor: 1,
-  },
-  15: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menerapkan konsep rasio untuk menentukan ukuran bangun datar.',
-    indikatorSoal:
-      'Disajikan rasio panjang dan lebar persegi panjang serta ukuran lebarnya, peserta didik dapat menghitung panjang persegi panjang tersebut.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  16: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menggunakan rasio satuan dan perbandingan senilai untuk memecahkan masalah sehari-hari.',
-    indikatorSoal:
-      'Disajikan banyak halaman buku yang dibaca dalam 4 hari, peserta didik dapat menghitung banyak halaman yang dibaca dalam 7 hari dengan kecepatan tetap.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  17: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menentukan nilai masing-masing besaran jika diketahui rasio dan jumlah kedua besaran.',
-    indikatorSoal:
-      'Disajikan rasio uang dua orang beserta jumlah uang mereka, peserta didik dapat menentukan besar uang salah satu orang.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  18: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menggunakan rasio senilai pada takaran resep makanan.',
-    indikatorSoal:
-      'Disajikan perbandingan takaran tepung dan telur pada resep kue, peserta didik dapat menghitung kebutuhan tepung untuk jumlah telur tertentu.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  19: {
-    elemen: 'Pengukuran',
-    tujuanPembelajaran:
-      'Peserta didik menentukan rasio satuan jarak tempuh terhadap konsumsi bahan bakar.',
-    indikatorSoal:
-      'Disajikan jarak tempuh sepeda motor dengan 3 liter bensin, peserta didik dapat menghitung jarak tempuh untuk 1 liter bensin.',
-    levelKognitif: 'L1',
-    bobotSkor: 1,
-  },
-  20: {
-    elemen: 'Bilangan',
-    tujuanPembelajaran:
-      'Peserta didik menentukan rasio bagian sisa terhadap keseluruhan dalam bentuk paling sederhana.',
-    indikatorSoal:
-      'Disajikan jumlah telur seluruhnya dan jumlah telur yang pecah, peserta didik dapat menentukan rasio sederhana telur tidak pecah terhadap seluruh telur.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  21: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menentukan jumlah keseluruhan dua besaran berdasarkan rasio dan nilai salah satu besaran.',
-    indikatorSoal:
-      'Disajikan rasio buku cerita dan buku pelajaran serta banyak buku pelajaran, peserta didik dapat menghitung banyak seluruh buku di rak.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  22: {
-    elemen: 'Pengukuran',
-    tujuanPembelajaran:
-      'Peserta didik memecahkan masalah perbandingan senilai yang melibatkan hasil produksi dan waktu pengerjaan.',
-    indikatorSoal:
-      'Disajikan banyak baju yang diselesaikan penjahit dalam 6 hari, peserta didik dapat menentukan waktu yang dibutuhkan untuk menyelesaikan 30 baju.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  23: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menentukan nilai bagian pelengkap (sisa) berdasarkan rasio bagian terhadap keseluruhan.',
-    indikatorSoal:
-      'Disajikan rasio uang untuk membeli makanan terhadap seluruh uang saku dan total uang saku, peserta didik dapat menghitung sisa uang yang tidak digunakan.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  24: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menganalisis dan menyelesaikan masalah yang diketahui rasio serta selisih dua besaran.',
-    indikatorSoal:
-      'Disajikan rasio umur ayah dan anak beserta selisih umurnya, peserta didik dapat menentukan umur anak tersebut.',
-    levelKognitif: 'L3',
-    bobotSkor: 1,
-  },
-  25: {
-    elemen: 'Bilangan',
-    tujuanPembelajaran:
-      'Peserta didik menggabungkan dua rasio yang saling terkait menjadi rasio tiga besaran.',
-    indikatorSoal:
-      'Disajikan rasio kelereng Adi : Budi dan Budi : Candra, peserta didik dapat menentukan rasio Adi : Budi : Candra.',
-    levelKognitif: 'L3',
-    bobotSkor: 1,
-  },
-  26: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik memecahkan masalah penalaran yang melibatkan rasio tiga besaran dan selisih dua bagian.',
-    indikatorSoal:
-      'Disajikan rasio kelereng merah, hijau, dan kuning serta selisih kelereng hijau dan merah, peserta didik dapat menentukan banyak seluruh kelereng.',
-    levelKognitif: 'L3',
-    bobotSkor: 1,
-  },
-  27: {
-    elemen: 'Bilangan',
-    tujuanPembelajaran:
-      'Peserta didik menganalisis perubahan rasio bagian terhadap keseluruhan akibat penambahan data baru.',
-    indikatorSoal:
-      'Disajikan jumlah awal siswa dan rasio laki-laki terhadap perempuan lalu bertambah siswa perempuan baru, peserta didik dapat menentukan rasio laki-laki terhadap seluruh siswa sekarang.',
-    levelKognitif: 'L3',
-    bobotSkor: 1,
-  },
-  28: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik memecahkan masalah kontekstual pembagian tiga besaran berdasarkan rasio dan selisih bagian terbesar dengan terkecil.',
-    indikatorSoal:
-      'Disajikan rasio pembagian uang kepada tiga anak dan selisih penerimaan terbesar dan terkecil, peserta didik dapat menentukan jumlah seluruh uang.',
-    levelKognitif: 'L3',
-    bobotSkor: 1,
-  },
-  29: {
-    elemen: 'Aljabar',
-    tujuanPembelajaran:
-      'Peserta didik menerapkan konsep rasio campuran untuk menentukan volume salah satu bahan dari total campuran.',
-    indikatorSoal:
-      'Disajikan rasio campuran cat putih dan biru untuk warna biru muda, peserta didik dapat menentukan banyak cat putih untuk membuat 20 liter campuran.',
-    levelKognitif: 'L2',
-    bobotSkor: 1,
-  },
-  30: {
-    elemen: 'Bilangan',
-    tujuanPembelajaran:
-      'Peserta didik menghubungkan konsep pecahan dengan rasio untuk memecahkan masalah selisih dua besaran.',
-    indikatorSoal:
-      'Disajikan bagian pecahan buku fiksi dari seluruh buku dan selisih banyak buku nonfiksi terhadap buku fiksi, peserta didik dapat menghitung banyak buku fiksi.',
-    levelKognitif: 'L3',
     bobotSkor: 1,
   },
 };
@@ -362,13 +182,13 @@ export function getQuestionBlueprint(q: Question, index: number): QuestionBluepr
     q.tujuanPembelajaran ||
     (def
       ? def.tujuanPembelajaran
-      : `Peserta didik mampu memahami dan menerapkan konsep ${q.topic} pada pembelajaran Matematika Kelas VI.`);
+      : `Peserta didik mampu memahami dan menerapkan materi ${q.topic} pada pembelajaran Bahasa Bali Kelas VI.`);
 
   const indikatorSoal =
     q.indikatorSoal ||
     (def
       ? def.indikatorSoal
-      : `Disajikan permasalahan kontekstual tentang ${q.topic}, peserta didik dapat menentukan jawaban yang tepat.`);
+      : `Disajikan soal kontekstual tentang ${q.topic}, peserta didik dapat menentukan jawaban yang tepat.`);
 
   const bobotSkor = q.bobot ?? (def ? def.bobotSkor : q.type === 'pgk' ? 2 : 1);
 
@@ -390,28 +210,13 @@ export function getQuestionBlueprint(q: Question, index: number): QuestionBluepr
 
 function inferElemenFromTopic(topic: string): string {
   const t = topic.toLowerCase();
-  if (
-    t.includes('harga') ||
-    t.includes('kecepatan') ||
-    t.includes('upah') ||
-    t.includes('debit') ||
-    t.includes('bahan bakar') ||
-    t.includes('satuan')
-  ) {
-    return 'Pengukuran';
+  if (t.includes('aksara') || t.includes('wilangan') || t.includes('nyurat') || t.includes('ngwacen')) {
+    return 'Aksara Bali';
   }
-  if (
-    t.includes('selisih') ||
-    t.includes('jumlah') ||
-    t.includes('senilai') ||
-    t.includes('campuran') ||
-    t.includes('bangun datar') ||
-    t.includes('menentukan nilai') ||
-    t.includes('sisa')
-  ) {
-    return 'Aljabar';
+  if (t.includes('kruna pitaken')) {
+    return 'Menulis';
   }
-  return 'Bilangan';
+  return 'Membaca dan Memirsa';
 }
 
 function inferLevelFromDifficulty(diff: Difficulty): CognitiveLevel {

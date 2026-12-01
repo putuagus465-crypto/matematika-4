@@ -1,7 +1,7 @@
 /**
  * Aplikasi Website Tes Sumatif
  * SD NEGERI 3 LOLOAN TIMUR - JEMBRANA - KELAS VI
- * Mata Pelajaran: MATEMATIKA (Rasio)
+ * Mata Pelajaran: BAHASA BALI (Pawarta, Pitaken, Pituduh, lan Aksara Bali)
  */
 
 import React, { useState, useEffect } from 'react';
@@ -15,7 +15,7 @@ import { Stage3Result } from './components/Stage3Result';
 import { Stage4TeacherPanel } from './components/Stage4TeacherPanel';
 import { TeacherAuthModal } from './components/TeacherAuthModal';
 
-const STORAGE_QUESTIONS_KEY = 'sd3_matematika_rasio_v2';
+const STORAGE_QUESTIONS_KEY = 'sd3_bahasa_bali_v1';
 const STORAGE_ALLOW_REVIEW_KEY = 'sd3_loloan_timur_allow_review';
 const STORAGE_STRICT_SECURITY_KEY = 'sd3_strict_exam_mode';
 
@@ -24,11 +24,19 @@ function hydrateQuestionVisuals(savedQuestions: Question[]): Question[] {
   return savedQuestions.map((q) => {
     const def = defaultById.get(q.id);
     if (!def) return q;
+    const hydratedOptions = q.options?.map((opt) => {
+      const defOpt = def.options?.find((d) => d.id === opt.id);
+      return defOpt?.imageUrl && !opt.imageUrl
+        ? { ...opt, imageUrl: defOpt.imageUrl }
+        : opt;
+    });
     return {
       ...q,
+      options: hydratedOptions ?? q.options,
       imageUrl: q.imageUrl ?? def.imageUrl,
       imageAlt: q.imageAlt ?? def.imageAlt,
       imageCaption: q.imageCaption ?? def.imageCaption,
+      imageStyle: q.imageStyle ?? def.imageStyle,
       diagramId: q.diagramId ?? def.diagramId,
     };
   });
@@ -51,7 +59,7 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_QUESTIONS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Pastikan jumlah dan struktur sesuai dengan distribusi soal terbaru (30 soal Pilihan Ganda)
+        // Pastikan jumlah dan struktur sesuai dengan distribusi soal Bahasa Bali terbaru (10 soal PG)
         if (Array.isArray(parsed) && parsed.length === INITIAL_QUESTIONS.length) {
           return hydrateQuestionVisuals(parsed);
         }

@@ -104,7 +104,7 @@ function buildSessionSeed(student: StudentIdentity): number {
 }
 
 /**
- * Menghasilkan Kode Paket Soal 4 karakter yang mudah dibaca (contoh: MTK-7K4P).
+ * Menghasilkan Kode Paket Soal 4 karakter yang mudah dibaca (contoh: BBL-7K4P).
  */
 function formatPacketCode(seed: number): string {
   const rng = createMulberry32(seed ^ 0xa5a5a5a5);
@@ -113,7 +113,7 @@ function formatPacketCode(seed: number): string {
     const idx = Math.floor(rng() * CODE_ALPHABET.length);
     suffix += CODE_ALPHABET[idx];
   }
-  return `MTK-${suffix}`;
+  return `BBL-${suffix}`;
 }
 
 export interface RandomizedExamPacket {
@@ -151,6 +151,7 @@ export function createRandomizedExamPacket(
       const remappedOptions: OptionItem[] = shuffledOpts.map((opt, idx) => ({
         id: standardLabels[idx] || opt.id,
         text: opt.text,
+        imageUrl: opt.imageUrl,
       }));
 
       return {
