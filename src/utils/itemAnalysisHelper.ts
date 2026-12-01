@@ -372,7 +372,7 @@ export function getStudentDiagnostic(
       );
     }
     recommendations.push(
-      'Program Pengayaan: Diberikan latihan soal tingkat lanjut (Level L3 HOTS) menyusun lengkara pamidarta, pitaken, lan patuduh menggunakan anggah-ungguhing basa Bali, serta membaca dan menulis paragraf beraksara Bali.'
+      'Program Pengayaan: Diberikan latihan soal penalaran tingkat lanjut (Level L3 HOTS) tentang rasio bertingkat tiga besaran, perubahan rasio, serta pemecahan masalah rasio yang dikaitkan dengan pecahan dan kehidupan sehari-hari.'
     );
   } else {
     recommendations.push(
@@ -384,7 +384,7 @@ export function getStudentDiagnostic(
       );
     }
     recommendations.push(
-      'Metode Bimbingan: Pembimbingan individual/kelompok kecil untuk membedakan ciri lengkara pamidarta, patuduh, lan pitaken serta latihan membaca dan menulis angka lan kruna beraksara Bali secara bertahap.'
+      'Metode Bimbingan: Pembimbingan individual/kelompok kecil menggunakan benda konkret dan tabel rasio untuk memahami penyederhanaan rasio, rasio satuan (harga, kecepatan, debit), serta perbandingan senilai.'
     );
     recommendations.push(
       'Tes Remedial: Setelah bimbingan selesai, siswa dijadwalkan mengikuti tes ulang formatif untuk indikator yang belum tuntas.'

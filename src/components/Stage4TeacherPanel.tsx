@@ -1185,12 +1185,12 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
             <div>
               <h3 className="text-base font-bold text-slate-900">
-                Struktur &amp; Bank Soal Bahasa Bali — {CONFIG.MATERI} ({questions.length} Butir)
+                Struktur &amp; Bank Soal Matematika — {CONFIG.MATERI} ({questions.length} Butir)
               </h3>
               <p className="text-xs text-slate-500">
                 {questions.length} Soal Pilihan Ganda (Bobot 1 poin per soal • Skor Maksimal: {questions.length}) •{' '}
                 <span className="font-semibold text-blue-700">
-                  {questions.filter((q) => Boolean(q.imageUrl || q.diagramId || q.options?.some((o) => o.imageUrl))).length} soal beraksara Bali / bergambar
+                  {questions.filter((q) => Boolean(q.imageUrl || q.diagramId)).length} soal dilengkapi ilustrasi/diagram visual
                 </span>
               </p>
             </div>
@@ -1200,15 +1200,15 @@ export const Stage4TeacherPanel: React.FC<Stage4TeacherPanelProps> = ({
                   type="button"
                   onClick={() => setConfirmResetBank(true)}
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors border border-slate-300 cursor-pointer"
-                  title="Reset seluruh soal ke 10 butir standar Bahasa Bali"
+                  title="Reset seluruh soal ke 30 butir standar Matematika (Rasio)"
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
-                  <span>Reset ke 10 Soal Standar</span>
+                  <span>Reset ke 30 Soal Standar</span>
                 </button>
               )}
               {onResetDefaultQuestions && confirmResetBank && (
                 <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 px-2.5 py-1.5 rounded-xl text-xs">
-                  <span className="font-bold text-amber-900">Reset 10 soal?</span>
+                  <span className="font-bold text-amber-900">Reset 30 soal?</span>
                   <button
                     type="button"
                     onClick={() => {

@@ -1,7 +1,7 @@
 /**
  * Aplikasi Website Tes Sumatif
  * SD NEGERI 3 LOLOAN TIMUR - JEMBRANA - KELAS VI
- * Mata Pelajaran: BAHASA BALI (Pawarta, Pitaken, Pituduh, lan Aksara Bali)
+ * Mata Pelajaran: MATEMATIKA (Rasio)
  */
 
 import React, { useState, useEffect } from 'react';
@@ -15,7 +15,7 @@ import { Stage3Result } from './components/Stage3Result';
 import { Stage4TeacherPanel } from './components/Stage4TeacherPanel';
 import { TeacherAuthModal } from './components/TeacherAuthModal';
 
-const STORAGE_QUESTIONS_KEY = 'sd3_bahasa_bali_v1';
+const STORAGE_QUESTIONS_KEY = 'sd3_matematika_rasio_v2';
 const STORAGE_ALLOW_REVIEW_KEY = 'sd3_loloan_timur_allow_review';
 const STORAGE_STRICT_SECURITY_KEY = 'sd3_strict_exam_mode';
 
@@ -59,7 +59,7 @@ export default function App() {
       const saved = localStorage.getItem(STORAGE_QUESTIONS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Pastikan jumlah dan struktur sesuai dengan distribusi soal Bahasa Bali terbaru (10 soal PG)
+        // Pastikan jumlah dan struktur sesuai dengan distribusi soal Matematika (Rasio) terbaru (30 soal PG)
         if (Array.isArray(parsed) && parsed.length === INITIAL_QUESTIONS.length) {
           return hydrateQuestionVisuals(parsed);
         }

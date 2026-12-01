@@ -190,7 +190,7 @@ export const Stage3Result: React.FC<Stage3ResultProps> = ({
           <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
             <span className="text-[11px] text-blue-700 block">Perolehan Poin</span>
             <span className="font-extrabold text-blue-900 text-base sm:text-lg block">
-              {result.totalSkor ?? result.benar} / {result.skorMaksimal ?? (questions.length || 10)}
+              {result.totalSkor ?? result.benar} / {result.skorMaksimal ?? (questions.length || 30)}
             </span>
           </div>
           <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">

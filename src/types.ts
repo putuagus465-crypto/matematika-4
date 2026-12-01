@@ -31,11 +31,11 @@ export interface StatementItem {
 
 export type CognitiveLevel = 'L1' | 'L2' | 'L3';
 export type KurikulumElemen =
-  | 'Menyimak'
-  | 'Membaca dan Memirsa'
-  | 'Berbicara dan Mempresentasikan'
-  | 'Menulis'
-  | 'Aksara Bali';
+  | 'Bilangan'
+  | 'Aljabar'
+  | 'Pengukuran'
+  | 'Geometri'
+  | 'Analisis Data dan Peluang';
 
 export type QuestionDiagramId = 'q3_fruits' | 'q15_rectangle' | 'q29_paint' | 'q30_books';
 

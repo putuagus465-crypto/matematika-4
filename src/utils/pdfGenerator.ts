@@ -138,7 +138,7 @@ export function downloadStudentResultPDF(result: ExamResult): void {
 
   // Baris-baris tabel
   const sumItems = (result.benar || 0) + (result.sebagian || 0) + (result.salah || 0);
-  const totalQuestionsCount = sumItems > 0 ? sumItems : 10;
+  const totalQuestionsCount = sumItems > 0 ? sumItems : 30;
   const integrityStatus = result.submissionReason === 'violation_limit'
     ? 'Dihentikan Otomatis (3x Pelanggaran Pindah Tab)'
     : result.violationsCount && result.violationsCount > 0
@@ -204,8 +204,8 @@ export function downloadStudentResultPDF(result: ExamResult): void {
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(9);
   const note = isPass
-    ? 'Selamat atas pencapaian yang memuaskan. Terus tingkatkan pemahaman Bahasa Bali, penggunaan lengkara pamidarta, pitaken, patuduh, serta keterampilan membaca dan menulis Aksara Bali.'
-    : 'Perlu bimbingan dan pengulangan materi Bahasa Bali, khususnya membedakan lengkara pamidarta, pitaken, patuduh, serta membaca dan menulis Aksara Bali. Tetap semangat belajar.';
+    ? 'Selamat atas pencapaian yang memuaskan. Terus tingkatkan ketelitian berhitung serta kemampuan memecahkan masalah Matematika pada materi Rasio dan perbandingan senilai.'
+    : 'Perlu bimbingan dan pengulangan materi Matematika (Rasio), khususnya pada penyederhanaan rasio, rasio satuan, dan soal cerita perbandingan. Tetap semangat belajar.';
   doc.text(note, 15, y, { maxWidth: pageWidth - 30 });
   y += 16;
 
@@ -274,7 +274,7 @@ export function downloadExamQuestionsPDF(questions: Question[]): void {
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 120);
     doc.text(
-      `${CONFIG.SEKOLAH} | Naskah Soal Tes Sumatif Bahasa Bali Kelas ${CONFIG.KELAS}`,
+      `${CONFIG.SEKOLAH} | Naskah Soal Tes Sumatif Matematika Kelas ${CONFIG.KELAS}`,
       pageWidth / 2,
       9,
       { align: 'center' }
@@ -318,7 +318,7 @@ export function downloadExamQuestionsPDF(questions: Question[]): void {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.text(
-    '1. Berdoalah sebelum mengerjakan soal. 2. Tulislah nama dan nomor absen dengan benar. 3. Bacalah setiap soal dan aksara Bali dengan teliti. 4. Periksalah kembali jawaban Anda sebelum mengakhiri ujian.',
+    '1. Berdoalah sebelum mengerjakan soal. 2. Tulislah nama dan nomor absen dengan benar. 3. Bacalah setiap soal dengan teliti. 4. Gunakan kertas buram untuk menghitung dan tidak diperkenankan menggunakan kalkulator.',
     18,
     y + 8,
     { maxWidth: pageWidth - 36 }
@@ -409,7 +409,7 @@ export function downloadExamQuestionsPDF(questions: Question[]): void {
     }
   });
 
-  doc.save(`Naskah_Soal_Bahasa_Bali_Kelas_${CONFIG.KELAS}_${CONFIG.SEKOLAH.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
+  doc.save(`Naskah_Soal_Matematika_Rasio_Kelas_${CONFIG.KELAS}_${CONFIG.SEKOLAH.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
 }
 
 /**
@@ -732,7 +732,7 @@ export function downloadResultsRecapPDF(results: ExamResult[]): void {
     });
   }
 
-  doc.save(`Rekap_Nilai_Bahasa_Bali_Kelas_${CONFIG.KELAS}.pdf`);
+  doc.save(`Rekap_Nilai_Matematika_Rasio_Kelas_${CONFIG.KELAS}.pdf`);
 }
 
 /**
@@ -988,7 +988,7 @@ export function downloadKisiKisiPDF(questions: Question[]): void {
     });
   }
 
-  doc.save(`Kisi_Kisi_Soal_Bahasa_Bali_Kelas_${CONFIG.KELAS}.pdf`);
+  doc.save(`Kisi_Kisi_Soal_Matematika_Rasio_Kelas_${CONFIG.KELAS}.pdf`);
 }
 
 /**
@@ -1318,6 +1318,6 @@ export function downloadAnalisisButirPDF(results: ExamResult[], questions: Quest
     });
   }
 
-  doc.save(`Analisis_Butir_Soal_Bahasa_Bali_Kelas_${CONFIG.KELAS}.pdf`);
+  doc.save(`Analisis_Butir_Soal_Matematika_Rasio_Kelas_${CONFIG.KELAS}.pdf`);
 }
 
